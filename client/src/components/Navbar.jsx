@@ -4,27 +4,25 @@ import { Link } from 'react-router-dom';
 
 function Navbar() {
   return (
-    <div className="px-4 mx-4 lg:mx-44 py-4 flex items-center justify-between ">
+    <div className="w-full px-4 py-4 flex items-center justify-between max-w-screen-xl mx-auto">
       {/* Logo */}
       <img
         src={assets.logo}
         alt="Logo"
         className="h-8 sm:h-10 md:h-12 object-contain"
       />
-<Link to='/'>
+
       {/* Button */}
-      <button className="flex items-center gap-4  bg-black text-white text-sm sm:text-base px-4 py-2 rounded-full  transform hover:scale-105 transition-transform duration-200">
-  Get Started
-  
-  <img
-    src={assets.arrow_icon}
-    alt="Arrow Icon"
-    className="sm:w-4 w-3 object-contain"
-  />
-  
-  
-</button>
-</Link>
+      <Link to="/">
+        <button className="flex items-center gap-1 sm:gap-2 bg-black text-white text-[10px] sm:text-sm md:text-base px-2 sm:px-4 py-1 sm:py-2 rounded-full hover:scale-105 transition-transform duration-200 whitespace-nowrap">
+          <span>Get Started</span>
+          <img
+            src={assets.arrow_icon}
+            alt="Arrow Icon"
+            className="w-3 sm:w-4 object-contain"
+          />
+        </button>
+      </Link>
     </div>
   );
 }
