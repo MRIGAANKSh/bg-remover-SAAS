@@ -4,6 +4,7 @@ import Home from './pages/Home.jsx'
 import Result from './pages/Result.jsx'
 import BuyCredit from './pages/BuyCredit.jsx'
 import Navbar from './components/Navbar.jsx'
+import Footer from './components/Footer.jsx'
 function App() {
   return (
     <>
@@ -15,6 +16,7 @@ function App() {
         <Route path='/result' element={<Result/>}/>
         <Route path='/buy-credit' element={<BuyCredit/>}/>
       </Routes>
+      <Footer/>
     </div>
     </>
   )
