@@ -10,7 +10,7 @@ const clerkWebhooks=async (req,res)=>{
         const whook=new Webhook(process.env.CLERK_WEBHOOK_SECRET)
         await whook.verify(JSON.stringify(req.body),{
             "svix-id":req.headers["svix-id"],
-            "svix-timestamps":req.headers["svix-timestamps"],
+            "svix-timestamp":req.headers["svix-timestamp"],
             "svix-signature":req.headers["svix-signature"],
 
         })
@@ -41,7 +41,7 @@ const clerkWebhooks=async (req,res)=>{
                     photo:data.image_url
 
                 }
-                await userModel.findOneAndUpdate({clerId:data.id},userData);
+                await userModel.findOneAndUpdate({clerkId:data.id},userData);
                 res.json({})
 
                 break;

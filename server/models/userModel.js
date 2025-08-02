@@ -9,7 +9,8 @@ const userSchema=mongoose.Schema(
         lastname:{type:String},
         creditBalance:{type:Number,default:2}
 
-    }
+    },
+    { timestamps: true }
 )
 
 
