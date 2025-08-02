@@ -3,6 +3,7 @@ import 'dotenv/config'
 import express from 'express'
 import cors from 'cors'
 import connectDb from './config/mongodb.js'
+import userRouter from './routes/userroutes.js'
 
 //app config
 
@@ -18,6 +19,8 @@ app.use(cors())
 app.get('/',function(req,res){
     res.send("hi this is server")
 })
+
+app.use('/api/user',userRouter);
 
 app.listen(port,()=>{
     console.log("server is running...")
