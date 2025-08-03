@@ -1,7 +1,11 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import { assets } from '../assets/assets';
+import { AppContext } from '../context/appcontext.jsx';
 
 function Header() {
+
+  const {Removebg}=useContext(AppContext)
+
   return (
     <div className="w-full min-h-screen bg-gradient-to-b from-[#f6f9ff] to-white flex items-center">
       <div className="max-w-full px-4 mx-4 lg:mx-44 py-4 flex flex-col-reverse md:flex-row items-center justify-between gap-15">
@@ -20,7 +24,7 @@ function Header() {
           </p>
 
           <div className="flex flex-col items-center md:items-start gap-3">
-            <input className="hidden" type="file" id="upload1" />
+            <input onChange={(e)=>Removebg(e.target.files[0])} className="hidden" accept='image/*' type="file" id="upload1" />
             <label
               htmlFor="upload1"
               className="cursor-pointer bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl flex items-center gap-3 shadow-lg transition"

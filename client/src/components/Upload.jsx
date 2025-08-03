@@ -1,7 +1,11 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import { assets } from '../assets/assets';
+import { AppContext } from '../context/appcontext';
 
 function Upload() {
+
+  const {Removebg}=useContext(AppContext);
+
   return (
     <div className="min-h-[40vh] flex flex-col justify-center items-center bg-white px-4 py-10">
       {/* Gradient heading */}
@@ -11,7 +15,7 @@ function Upload() {
 
       {/* Upload Button */}
       <div className="flex justify-center items-center mt-2">
-        <input className="hidden" type="file" id="upload1" />
+        <input onChange={(e)=>Removebg(e.target.files[0])} className="hidden" accept='image/*' type="file" id="upload1" />
         <label
           htmlFor="upload1"
           className="cursor-pointer bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-lg flex items-center gap-2 shadow-md hover:shadow-lg transition-all duration-300 text-sm"

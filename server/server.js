@@ -4,6 +4,7 @@ import express from 'express'
 import cors from 'cors'
 import connectDb from './config/mongodb.js'
 import userRouter from './routes/userroutes.js'
+import imageRouter from './routes/imageroutes.js'
 
 //app config
 
@@ -21,6 +22,7 @@ app.get('/',function(req,res){
 })
 
 app.use('/api/user',userRouter);
+app.use('/api/image',imageRouter);
 
 app.listen(port,()=>{
     console.log("server is running...")

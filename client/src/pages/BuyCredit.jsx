@@ -1,7 +1,11 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import { assets, plans } from '../assets/assets';
+import { AppContext } from '../context/appcontext';
 
 function BuyCredit() {
+
+  const {BuyCredit}=useContext(AppContext);
+
   return (
     <div className="mx-4 lg:mx-44 my-12 min-h-[70vh]">
       {/* Heading */}
@@ -38,7 +42,7 @@ function BuyCredit() {
                 {' '} / {item.credits} credits
               </span>
             </p>
-            <button className="px-5 py-2 border border-black text-black rounded-lg hover:bg-black hover:text-white transition">
+            <button onClick={BuyCredit} className="px-5 py-2 border border-black text-black rounded-lg hover:bg-black hover:text-white transition">
               Get Credits
             </button>
           </div>
